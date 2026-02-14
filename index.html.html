@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 FOR MY FAVORITE HUMAN: URGENT LAB REPORT 🫧</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap');
+        
+        body {
+            background: linear-gradient(145deg, #0a1922 0%, #1a2f3a 100%);
+            font-family: 'Source Code Pro', monospace;
+            color: #e0f2f2;
+            margin: 0;
+            padding: 1rem;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Floating hearts animation */
+        .floating-heart {
+            position: fixed;
+            color: rgba(255, 128, 171, 0.3);
+            font-size: 1.5rem;
+            pointer-events: none;
+            z-index: 0;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .lab-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(18, 35, 41, 0.9);
+            backdrop-filter: blur(8px);
+            border: 2px solid #ff80ab;
+            box-shadow: 0 0 50px rgba(255, 128, 171, 0.5), inset 0 0 30px rgba(255, 192, 203, 0.3);
+            border-radius: 30px;
+            padding: 2.5rem;
+            position: relative;
+            z-index: 1;
+            border-top: 5px solid #ffb2c1;
+            border-bottom: 5px solid #ffb2c1;
+        }
+
+        /* WARNING SCREEN */
+        #warningScreen {
+            text-align: center;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .warning-title {
+            color: #ffeb3b;
+            font-size: 2rem;
+            font-weight: 800;
+            border: 4px dashed #ff8a80;
+            padding: 1.2rem;
+            border-radius: 30px;
+            text-shadow: 0 0 20px #ff6f6f;
+            animation: warningPulse 1.5s infinite;
+            background: rgba(0,0,0,0.3);
+        }
+
+        @keyframes warningPulse {
+            0%, 100% { border-color: #ff8a80; box-shadow: 0 0 20px #ff8a80; }
+            50% { border-color: #ff3b6f; box-shadow: 0 0 40px #ff3b6f; }
+        }
+
+        .warning-text {
+            background: rgba(0,0,0,0.6);
+            padding: 2rem;
+            border-radius: 30px;
+            margin: 2.5rem 0;
+            font-size: 1.2rem;
+            line-height: 1.9;
+            border-left: 10px solid #ff6b6b;
+            border-right: 2px solid #ff80ab;
+            position: relative;
+        }
+
+        .warning-text::before {
+            content: "🧪🔬🧪";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #0a1922;
+            padding: 5px 20px;
+            border-radius: 30px;
+            color: #ffb2c1;
+            font-size: 1rem;
+        }
+
+        .choice-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2.5rem;
+        }
+
+        .btn {
+            background: transparent;
+            border: 3px solid;
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 1.2rem 3rem;
+            border-radius: 60px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .proceed-btn {
+            border-color: #4db6b6;
+            color: #4db6b6;
+            box-shadow: 0 0 20px rgba(77, 182, 182, 0.3);
+        }
+
+        .proceed-btn:hover {
+            background: #4db6b6;
+            color: #0a1922;
+            box-shadow: 0 0 50px #4db6b6;
+            transform: scale(1.05);
+        }
+
+        .retreat-btn {
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .retreat-btn:hover {
+            background: #ff6b6b;
+            color: #0a1922;
+            box-shadow: 0 0 50px #ff6b6b;
+            transform: scale(1.05);
+        }
+
+        /* MAIN CONTENT */
+        #content {
+            display: none;
+        }
+
+        #content.visible {
+            display: block;
+            animation: contentFade 1s;
+        }
+
+        @keyframes contentFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .to-reveal {
+            opacity: 0;
+            transition: opacity 1s ease, transform 0.5s ease;
+            margin-bottom: 1.8rem;
+            transform: translateY(10px);
+        }
+
+        .to-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .personal-header {
+            font-family: 'Dancing Script', cursive;
+            color: #ffb2c1;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            border-bottom: 2px dotted #ff80ab;
+            padding-bottom: 1rem;
+        }
+
+        .vital-card {
+            background: rgba(10, 25, 30, 0.8);
+            border: 1px solid #4db6b6;
+            padding: 1.3rem;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            border-left: 8px solid #ff80ab;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .vital-card:hover {
+            border-color: #ff80ab;
+            box-shadow: 0 0 25px rgba(255, 128, 171, 0.4);
+            transform: translateX(5px);
+        }
+
+        .vital-card::after {
+            content: '🩷';
+            position: absolute;
+            bottom: 5px;
+            right: 10px;
+            opacity: 0.3;
+            font-size: 1.2rem;
+        }
+
+        .vital-name {
+            color: #9ad4d4;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .vital-value {
+            color: #ffb2c1;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0.3rem 0;
+            text-shadow: 0 0 10px rgba(255, 178, 193, 0.5);
+        }
+
+        .critical-high {
+            color: #ff8a80;
+            animation: pulse 1.8s infinite;
+            font-weight: 800;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; text-shadow: 0 0 5px #ff8a80; }
+            50% { opacity: 0.9; text-shadow: 0 0 25px #ff6b6b; }
+            100% { opacity: 1; text-shadow: 0 0 5px #ff8a80; }
+        }
+
+        .promise-block {
+            background: linear-gradient(135deg, #1a2f3a, #0f262f);
+            border-left: 15px solid #ffb2c1;
+            padding: 2rem;
+            border-radius: 20px 0 0 20px;
+            line-height: 1.9;
+            font-size: 1.1rem;
+            border-right: 2px solid #ff80ab;
+            position: relative;
+        }
+
+        .promise-block::before {
+            content: '🤍';
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.3;
+        }
+
+        .valentine-box {
+            text-align: center; 
+            padding: 2rem; 
+            border: 3px solid #ffb2c1; 
+            border-radius: 50px 20px 50px 20px;
+            background: rgba(255, 128, 171, 0.1);
+            box-shadow: 0 0 30px rgba(255, 128, 171, 0.3);
+            position: relative;
+        }
+
+        .valentine-box::before, .valentine-box::after {
+            content: '🩷';
+            position: absolute;
+            font-size: 1.5rem;
+            animation: heartBeat 1s infinite;
+        }
+
+        .valentine-box::before {
+            top: 10px;
+            left: 20px;
+        }
+
+        .valentine-box::after {
+            bottom: 10px;
+            right: 20px;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); color: #ff3b6f; }
+        }
+
+        .valentine-btn {
+            background: transparent;
+            border: 4px solid #ffb2c1;
+            color: #ffb2c1;
+            font-size: 2rem;
+            font-weight: 700;
+            padding: 1.2rem 3.5rem;
+            border-radius: 60px;
+            cursor: pointer;
+            margin: 1.5rem 0;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .valentine-btn:hover {
+            background: #ff80ab;
+            color: #0a1922;
+            border-color: #ffffff;
+            box-shadow: 0 0 60px #ff80ab;
+            transform: scale(1.1);
+        }
+
+        .emojis-row {
+            color: #ffb2c1;
+            font-size: 1.8rem;
+            background: rgba(0,0,0,0.3);
+            padding: 1rem;
+            border-radius: 60px;
+            margin: 1.2rem 0;
+            text-align: center;
+            border: 1px dashed #ff80ab;
+            animation: emojiGlow 3s infinite;
+        }
+
+        @keyframes emojiGlow {
+            0%, 100% { border-color: #ff80ab; }
+            50% { border-color: #4db6b6; }
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            text-align: right;
+            font-size: 1.8rem;
+            color: #ffb2c1;
+            margin-top: 2rem;
+            border-top: 2px dotted #ff80ab;
+            padding-top: 1rem;
+        }
+
+        .inside-joke {
+            background: rgba(77, 182, 182, 0.1);
+            padding: 0.8rem;
+            border-radius: 30px;
+            font-style: italic;
+            border: 1px dashed #4db6b6;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background (personal touch) -->
+    <div id="heartsContainer"></div>
+
+    <div class="lab-container">
+        <!-- WARNING SCREEN -->
+        <div id="warningScreen">
+            <div style="font-size: 4rem; animation: heartBeat 1.5s infinite;">⚠️🧪💖🧪⚠️</div>
+            <div class="warning-title">🚨 URGENT: MESSAGE FROM YOUR ZARA 🚨</div>
+            <div class="warning-text">
+                <span style="font-size: 1.8rem; display: block; margin-bottom: 1rem;">📋 LAB REPORT: SUBJECT ABDULLAH</span>
+                <strong style="color:#ffb2c1; font-size: 1.4rem;">WARNING: EXTREME LEVELS OF LOVE DETECTED</strong><br><br>
+                The following document contains <strong style="color:#ffb2c1;">highly concentrated levels of unfiltered affection</strong> from your girlfriend and spontaneous chemical reactions.<br><br>
+                ⚠️ **SIDE EFFECTS MAY INCLUDE:**<br>
+                💓 Localized warming of the chest (from thinking of her)<br>
+                😊 Uncontrollable smiling (you've been warned)<br>
+                ⬆️ Permanent increase in dopamine levels<br>
+                💘 Potential cardiac arrhythmia (from too much happiness)<br>
+                🥺 Sudden urge to text her "I love you"<br><br>
+                <span style="color: #ffb2c1; font-size: 1.5rem;">⚠️ THIS IS NOT A DRILL. I REALLY LOVE YOU. ⚠️</span>
+            </div>
+            
+            <div class="choice-buttons">
+                <!-- FIX: Added onclick functions that call the corrected global functions -->
+                <button onclick="handleProceed()" class="btn proceed-btn">🧪 PROCEED (PLEASE 💕)</button>
+                <button onclick="handleRetreat()" class="btn retreat-btn">🚫 RETREAT (DON'T YOU DARE)</button>
+            </div>
+            <p style="color: #ffb2c1; margin-top: 2rem; font-size: 1.2rem;">Choose wisely, my love... (but really, click PROCEED) 🥺👉👈</p>
+        </div>
+
+        <!-- MAIN CONTENT - PERSONALIZED JUST FOR HIM -->
+        <div id="content">
+            <!-- PERSONAL HEADER -->
+            <div id="item1" class="to-reveal">
+                <div class="personal-header">
+                    💖 For my favorite human, ABDULLAH BIN TARIQ 💖
+                </div>
+                <div style="border-bottom: 3px solid #ffb2c1; padding-bottom: 1.5rem; text-align: center;">
+                    <span style="font-size: 1.3rem;">🔬 LABORATORY CLINICAL REPORT: SUBJECT "US"</span><br>
+                    <span>📅 Date: February 14, 2026</span><br>
+                    <span>🧑‍🔬 Lab Tech: Your ZARA (the one who's crazy about you)</span><br>
+                    <span style="color: #ff8a80;">⚠️ STAT / URGENT / READ WITH YOUR WHOLE HEART ⚠️</span>
+                </div>
+            </div>
+
+            <!-- INITIAL ASSESSMENT - PERSONALIZED -->
+            <div id="item2" class="to-reveal">
+                <div style="background: #0e282e; padding: 1.8rem; border-left: 8px solid #ff80ab; border-radius: 0 20px 20px 0;">
+                    <strong style="color: #ffb2c1; font-size: 1.5rem;">🧾 INITIAL ASSESSMENT</strong><br><br>
+                    Normally, I'm scanning for Bacteria or reports. But scanning <strong style="color:#ffb2c1;">YOU</strong>?<br>
+                    <span style="color: #ffb2c1; font-size: 1.5rem;">It's... statistically impossible.</span><br><br>
+                    Every baseline is perfect. You're the only variable that brings my internal vitals into total equilibrium.<br>
+                </div>
+            </div>
+
+            <!-- HAEMATOLOGY -->
+            <div id="item3" class="to-reveal">
+                <div style="color: #ffb2c1; font-size: 1.8rem;">🩸 HAEMATOLOGY OF "US"</div>
+            </div>
+
+            <div id="item4" class="to-reveal vital-card">
+                <div class="vital-name">WBC (Wholehearted Brave Connection)</div>
+                <div class="vital-value critical-high">⬆️ CRITICALLY ELEVATED</div>
+                <div>Immunity against the world: all-time high because we have each other 🤍</div>
+            </div>
+
+            <div id="item5" class="to-reveal vital-card">
+                <div class="vital-name">Platelets</div>
+                <div class="vital-value">🩹 CLOTTING PERFECTLY</div>
+                <div>No matter what cuts life gives us, we heal instantly when we're together. Remember that.</div>
+            </div>
+
+            <div id="item6" class="to-reveal vital-card">
+                <div class="vital-name">Hemoglobin (Oxygen Capacity)</div>
+                <div class="vital-value">⬆️ OFF THE CHARTS</div>
+                <div>My capacity for adventure with you? Unlimited. My laughter when I'm with you? Breathless.</div>
+            </div>
+
+            <!-- CHEMISTRY PANEL -->
+            <div id="item7" class="to-reveal">
+                <div style="color: #ffb2c1; font-size: 1.8rem;">🧪 CHEMISTRY PANEL</div>
+            </div>
+
+            <div id="item8" class="to-reveal vital-card">
+                <div class="vital-name">Sodium (Na+)</div>
+                <div class="vital-value">Trace amounts</div>
+                <div>Just salty enough to keep things interesting — like when you tease me and I pretend to be mad 😘</div>
+            </div>
+
+            <div id="item9" class="to-reveal vital-card">
+                <div class="vital-name">Glucose</div>
+                <div class="vital-value critical-high">🔴 CRITICAL HIGH</div>
+                <div>The sweetness of our bond is exceeding measurable limits. You're too sweet to me and I love it.</div>
+            </div>
+
+            <div id="item10" class="to-reveal vital-card">
+                <div class="vital-name">Affinity Levels</div>
+                <div class="vital-value">✨ 100% STABLE (AND FOREVER) ✨</div>
+                <div>No matter what, this never changes. I'm yours.</div>
+            </div>
+
+            <!-- ENDOCRINOLOGY -->
+            <div id="item11" class="to-reveal">
+                <div style="color: #ffb2c1; font-size: 1.8rem;">🧬 ENDOCRINOLOGY</div>
+            </div>
+
+            <div id="item12" class="to-reveal vital-card">
+                <div class="vital-name">Oxytocin (Love Hormone)</div>
+                <div class="vital-value critical-high">📈 OFF THE SCALE</div>
+                <div>Every time I see your name pop up on my phone. Every time you smile. Every time you're just... you.</div>
+            </div>
+
+            <div id="item13" class="to-reveal vital-card">
+                <div class="vital-name">Adrenaline</div>
+                <div class="vital-value">⚡ SPIKES DETECTED</div>
+                <div>Every single time you walk into the room. Every single time. You still give me butterflies.</div>
+            </div>
+
+            <div id="item14" class="to-reveal vital-card">
+                <div class="vital-name">Cortisol (Stress)</div>
+                <div class="vital-value">🚫 UNDETECTABLE</div>
+                <div>When we're talking? When I'm in your arms? Zero stress. You're my peace.</div>
+            </div>
+
+            <!-- MEDICAL PROMISE - SUPER PERSONAL -->
+            <div id="item15" class="to-reveal">
+                <div style="color: #ffb2c1; font-size: 1.8rem;">🩺 A MEDICAL PROMISE (FROM ME TO YOU)</div>
+            </div>
+
+            <div id="item16" class="to-reveal promise-block">
+                <strong style="color: #ffb2c1; font-size: 1.5rem;">My love,</strong><br><br>
+                I know the weight of your world. I know the days when you're tired, when you're stressed, when you feel like you're carrying everything alone.<br><br>
+                <strong style="color: #ffb2c1;">I promise you this — and I mean every word:</strong><br><br>
+                • When you come home exhausted, let me be the one who balances your pH. I'll neutralize the acidity of a hard day with nothing but peace, comfort, and my arms around you.<br><br>
+                • When life feels like an uphill climb, let my love be your constant infusion — steady, unwavering, never running dry. I'm not going anywhere.<br><br>
+                • I'll be your prophylactic against loneliness. On days when the world feels heavy, you have me. Always.<br><br>
+                • If your heart feels tachycardic from stress, I'll be the vagal maneuver that brings you back to a calm, steady rhythm. I'll be your calm.<br><br>
+                • <strong style="color: #ffb2c1;">I'll always laugh at your dumb jokes and I'll always save you the last bite</strong><br><br>
+                <span style="font-style: italic;">This isn't just a Valentine's card. This is me, promising you my heart. Today and always.</span>
+            </div>
+
+            <!-- FINAL HYPOTHESIS -->
+            <div id="item17" class="to-reveal">
+                <div style="color: #ffb2c1; font-size: 1.8rem;">📊 THE FINAL HYPOTHESIS</div>
+                <p style="font-size: 1.3rem; background: rgba(0,0,0,0.3); padding: 1.5rem; border-radius: 20px;">
+                    After reviewing all the data — every laugh, every hug, every late-night conversation, every time my heart skipped a beat for you — <br><br>
+                    <span style="color: #ffb2c1; font-size: 1.8rem;">The conclusion is statistically undeniable:</span>
+                </p>
+            </div>
+
+            <!-- VALENTINE QUESTION -->
+            <div id="item18" class="to-reveal valentine-box">
+                <span style="font-size: 4rem; display: block; animation: heartBeat 1s infinite;">🩷</span>
+                <div style="font-size: 2.5rem; font-weight: 800; color: #ffe0f0; margin-bottom: 0.5rem;">
+                    JAANAAA,
+  </div>
+                <div style="font-size: 2.2rem; color: #ffb2c1;">
+                    <!-- FIX: Removed the orphaned closing bracket and added the complete question -->
+                    WILL YOU BE MY VALENTINE?
+                </div>
+                <div style="font-size: 1.5rem; margin: 1.5rem 0;">
+                    (Forever and always, not just today?)
+                </div>
+                <!-- FIX: Added the valentine button with corrected function call -->
+                <button onclick="handleValentine()" class="valentine-btn">YES 💖</button>
+                <div class="emojis-row">
+                    🥺👉👈  i love you  👆💕🩷
+                </div>
+            </div>
+
+            <div class="signature">
+                Yours always,<br>
+                Your Zara 🧪💕
+            </div>
+            <div class="inside-joke">
+                <strong>P.S.</strong> Lab note: 4ever seems like a sufficient sample size for "us."<br>
+                P.P.S. You're the best thing that's ever happened to me. 
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // FIX: Ensure all functions are globally accessible and errors are fixed
+
+        // Floating hearts generator (unchanged but functional)
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            if (!container) return;
+            const heartSymbols = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🩷', '💖', '💗', '💓'];
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = Math.random() * 100 + 'vh';
+                heart.style.animationDuration = (6 + Math.random() * 10) + 's';
+                heart.style.fontSize = (1 + Math.random() * 2) + 'rem';
+                heart.style.opacity = 0.1 + Math.random() * 0.2;
+                container.appendChild(heart);
+            }
+        }
+
+        // FIX: Corrected functions - no undefined references
+        function handleProceed() {
+            // Hide warning screen, show content and trigger reveal animation
+            document.getElementById('warningScreen').style.display = 'none';
+const content = document.getElementById('content');
+            content.classList.add('visible');
+            
+            // Sequentially reveal items
+            const items = document.querySelectorAll('.to-reveal');
+            items.forEach((item, index) => {
+                setTimeout(() => {
+                    item.classList.add('visible');
+                }, 300 * (index + 1)); // 300ms delay between each
+            });
+        }
+
+        function handleRetreat() {
+            // Fun retreat "error" message - personal and playful
+            alert("❌ ACCESS DENIED ❌\n\n🚨 ERROR: Retreat not possible. Your Zara's love is too strong.\n\n💖 Returning to warning screen... just kidding, you can't escape! 💖");
+            // Slight delay for dramatic effect then show warning again (but it's already visible)
+            // Actually, let's keep it playful: don't actually hide, just alert.
+            // But we want to make sure the warning stays.
+// However the button might be confusing. Let's add a little joke.
+            // We'll just ensure warning screen remains.
+        }
+
+        function handleValentine() {
+            alert("💖 YAY! 💖\n\nI'M THE LUCKIEST GIRL IN THE WORLD!\n\n(I love you, Abdullah! Always have, always will.) 🥰");
+            // Optional: add a little more flair
+            const btn = event.target;
+            btn.style.transform = 'scale(1.2)';
+            setTimeout(() => { btn.style.transform = 'scale(1)'; }, 200);
+        }
+
+        // Initialize floating hearts on page load
+        window.onload = function() {
+            createFloatingHearts();
+            
+            // FIX: Make sure the warning screen is visible and content hidden initially
+            document.getElementById('warningScreen').style.display =
+'block';
+            document.getElementById('content').classList.remove('visible');
+            
+            // Reset any visible items (in case of reload)
+            document.querySelectorAll('.to-reveal').forEach(el => el.classList.remove('visible'));
+        };
+
+        // FIX: Also attach functions to window object for inline onclick handlers (redundant but safe)
+        window.handleProceed = handleProceed;
+        window.handleRetreat = handleRetreat;
+        window.handleValentine = handleValentine;
+    </script>
+</body>
+</html>
+```
